@@ -1,6 +1,6 @@
 import { Box, Button, Text } from '../../ui';
 import { vars } from '../../styles/theme.css';
-import { NameLine } from '../Hero';
+import { NameLine, prompt } from '../Hero';
 import { Marquee } from '../Marquee';
 
 const MARQUEE_WORDS = ['404', 'Not found', 'Wrong turn', 'No such page', 'Dead end', '404'];
@@ -43,10 +43,12 @@ export function NotFound({ homeHref }: NotFoundProps) {
           </NameLine>
         </Box>
         <Text
+          className={prompt}
           marginTop="clamp(20px, 3vw, 40px)"
-          fontSize="clamp(18px, 2.2vw, 30px)"
-          fontWeight={300}
-          letterSpacing={{ default: '0.16em', lg: '0.22em' }}
+          fontFamily={vars.font.mono}
+          fontSize="clamp(15px, 1.9vw, 26px)"
+          fontWeight={400}
+          letterSpacing={{ default: '0.06em', lg: '0.1em' }}
           textTransform="uppercase"
           color={vars.color.textStrong}
         >

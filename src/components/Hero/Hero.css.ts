@@ -57,3 +57,18 @@ export const item = styleVariants(ITEMS, ({ delay, name }) => ({
     [motionOk]: { animation: `${name} 0.9s ${vars.ease} ${delay}s backwards` },
   },
 }));
+
+const blink = keyframes({ '50%': { opacity: 0 } });
+
+export const prompt = style({
+  '@media': {
+    screen: {
+      '::before': { content: "'> ' / ''", color: vars.color.accentText },
+      '::after': {
+        content: "'_' / ''",
+        color: vars.color.accentText,
+        animation: `${blink} 1.1s steps(1) infinite`,
+      },
+    },
+  },
+});
