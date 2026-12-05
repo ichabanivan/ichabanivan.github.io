@@ -58,11 +58,12 @@ export function Hero({ photo }: HeroProps) {
           </NameLine>
         </Box>
         <Text
-          className={styles.item[0]}
+          className={`${styles.item[0]} ${styles.prompt}`}
           marginTop={{ default: 'clamp(20px, 3vw, 40px)', print: '1' }}
-          fontSize={{ default: 'clamp(18px, 2.2vw, 30px)', print: '11pt' }}
-          fontWeight={300}
-          letterSpacing={{ default: '0.16em', lg: '0.22em', print: '0.05em' }}
+          fontSize={{ default: 'clamp(15px, 1.9vw, 26px)', print: '11pt' }}
+          fontFamily={{ default: vars.font.mono, print: 'inherit' }}
+          fontWeight={400}
+          letterSpacing={{ default: '0.06em', lg: '0.1em', print: '0.05em' }}
           textTransform="uppercase"
           color={vars.color.textStrong}
         >

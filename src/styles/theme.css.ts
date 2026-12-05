@@ -73,6 +73,7 @@ export const vars = createGlobalTheme(':root', {
   },
   font: {
     display: `'${bebas}', 'Arial Narrow', Impact, sans-serif`,
+    mono: "ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace",
     body: `'${inter}', Inter, '${interFallback}', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif`,
   },
   space: {
