@@ -1,15 +1,16 @@
 import type { ReactNode } from 'react';
-import { Box, Card, PrintOnly, Text } from '../../ui';
+import { Box, Card, PrintOnly, Text, type StyleProps } from '../../ui';
 import { vars } from '../../styles/theme.css';
 
 interface InfoCardProps {
   title: string;
   children: ReactNode;
+  gridColumn?: StyleProps['gridColumn'];
 }
 
-export function InfoCard({ title, children }: InfoCardProps) {
+export function InfoCard({ title, children, gridColumn }: InfoCardProps) {
   return (
-    <Card data-reveal marginBottom={{ print: '1' }}>
+    <Card data-reveal marginBottom={{ print: '1' }} gridColumn={gridColumn}>
       <Text as="h3" variant="eyebrow" display={{ print: 'inline' }}>
         {title}
         <PrintOnly>: </PrintOnly>

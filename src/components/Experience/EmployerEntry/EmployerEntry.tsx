@@ -1,6 +1,6 @@
 import { employerPeriod, type Employer } from '../../../data/cv';
 import type { Logos } from '../../../lib/documents';
-import { Box } from '../../../ui';
+import { Box, Text } from '../../../ui';
 import { COLUMN_GAP, PERIOD_WIDTH } from '../../../styles/layout';
 import { vars } from '../../../styles/theme.css';
 import { Period } from '../../Period';
@@ -58,6 +58,14 @@ export function EmployerEntry({ employer, logos, isLast }: EmployerEntryProps) {
       />
       <Box display={{ print: 'contents' }}>
         <EmployerHeader employer={employer} logos={logos} />
+        <Text
+          maxWidth="54ch"
+          marginTop={{ default: '3', print: '0' }}
+          color={vars.color.muted}
+          gridColumn={{ print: '1' }}
+        >
+          {employer.description}
+        </Text>
         {employer.positions.map((position, i) => (
           <PositionBlock
             key={position.start.iso}

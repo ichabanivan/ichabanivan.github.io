@@ -19,7 +19,7 @@ export function buildLlmsText(siteUrl: string): string {
   const positions = experience.flatMap((employer) =>
     employer.positions.map((position) =>
       bullet(
-        `${position.title}, ${employer.company} (${position.start.label} to ${position.end.label}, ${employer.location}): ${position.summary}`,
+        `${position.title}, ${employer.company} (${position.start.label} to ${position.end.label}, ${employer.location}): ${position.summary ?? employer.description}`,
       ),
     ),
   );
@@ -59,7 +59,8 @@ export function buildLlmsText(siteUrl: string): string {
       '## Pages',
       '',
       link('CV site', siteUrl, 'experience, skills, education, certificates and contact details'),
-      link('CV as PDF', profile.cvPdf),
+      link('CV as PDF (short, two pages)', profile.cvPdf),
+      link('Full CV as PDF', profile.cvFullPdf),
     ].join('\n'),
     [
       '## Contact',
