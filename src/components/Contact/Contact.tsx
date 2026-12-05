@@ -80,6 +80,9 @@ export function Contact({ cvHref }: ContactProps) {
         </Button>{' '}
         <Button variant="primary" href={cvHref} download icon="↓" data-track="cv_download">
           Download CV
+        </Button>{' '}
+        <Button href={profile.cvFullPdf} download icon="↓" data-track="cv_download">
+          Full CV
         </Button>
       </Box>
     </Section>

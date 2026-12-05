@@ -9,6 +9,8 @@ import { ListHeading } from '../ListHeading';
 import { LogoImage } from '../LogoImage';
 import { Strong } from '../Strong';
 import { PRINT_FULL_ROW } from '../layout';
+import { RichText } from '../RichText';
+import { TechnologiesLine } from '../TechnologiesLine';
 
 const CLIENT_LOGO_HEIGHT = 18;
 
@@ -61,11 +63,23 @@ export function PositionBlock({ position, logos, isGrouped, isFirst }: PositionB
           </span>
         </Text>
       )}
-      <Text display={{ print: 'none' }} maxWidth="54ch" marginTop="4" color={vars.color.muted}>
-        {position.summary}
-      </Text>
-      <ListHeading>Highlights</ListHeading>
-      <BulletList items={position.highlights.map((text) => ({ key: text, content: text }))} />
+      {position.summary && (
+        <Text display={{ print: 'none' }} maxWidth="54ch" marginTop="4" color={vars.color.muted}>
+          {position.summary}
+        </Text>
+      )}
+      {position.tech && <TechnologiesLine tech={position.tech} />}
+      {position.highlights.length > 0 && (
+        <>
+          <ListHeading>Highlights</ListHeading>
+          <BulletList
+            items={position.highlights.map((text) => ({
+              key: text,
+              content: <RichText text={text} />,
+            }))}
+          />
+        </>
+      )}
       {position.projects && (
         <>
           <ListHeading>Projects</ListHeading>
@@ -74,24 +88,29 @@ export function PositionBlock({ position, logos, isGrouped, isFirst }: PositionB
               key: project.name,
               content: (
                 <>
-                  <Strong>{project.name}</Strong>: {project.description}
+                  <Strong>{project.name}</Strong>
+                  {project.client && (
+                    <>
+                      {' '}
+                      (client: <Strong>{project.client}</Strong>)
+                    </>
+                  )}
+                  : {project.description}
+                  {project.tech && <TechnologiesLine tech={project.tech} />}
+                  {project.highlights && (
+                    <BulletList
+                      items={project.highlights.map((text) => ({
+                        key: text,
+                        content: <RichText text={text} />,
+                      }))}
+                    />
+                  )}
                 </>
               ),
             }))}
           />
         </>
       )}
-      <Text
-        marginTop={{ default: '5', print: '1' }}
-        padding={{ default: '4', print: '0' }}
-        borderLeft={{ default: `2px solid ${vars.color.accent}`, print: 0 }}
-        borderRadius="0 10px 10px 0"
-        background={{ default: vars.color.surface, print: 'none' }}
-        fontSize={{ default: 14, print: 'inherit' }}
-        color={vars.color.muted}
-      >
-        <Strong>Technologies:</Strong> {position.tech.join(', ')}
-      </Text>
     </Box>
   );
 }

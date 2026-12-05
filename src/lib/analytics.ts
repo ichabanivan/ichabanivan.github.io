@@ -6,6 +6,7 @@ interface EventParamsByName {
   section_view: { section: string };
   certificate_open: { document: string };
   certificate_verify: { document: string };
+  open_source_click: { project: string };
   cv_print: Record<string, never>;
   menu_open: Record<string, never>;
   web_vital: { metric_name: string; metric_value: number; metric_rating: string };
@@ -33,6 +34,7 @@ const EVENT_NAMES: Record<EventName, true> = {
   section_view: true,
   certificate_open: true,
   certificate_verify: true,
+  open_source_click: true,
   cv_print: true,
   menu_open: true,
   web_vital: true,

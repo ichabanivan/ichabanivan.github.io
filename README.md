@@ -60,7 +60,7 @@ Experience/
 ## Content
 
 All text lives in `src/data/cv.ts`.
-The Download CV buttons download the PDF export of the CV Google Doc (`profile.cvPdf`), so edits to the doc show up automatically.
+The site shows the full CV. The Download CV buttons download the PDF export of the short, two-page CV Google Doc (`profile.cvPdf`) and the Full CV buttons the full one (`profile.cvFullPdf`), so edits to the docs show up automatically. Both docs must be shared as "Anyone with the link" for the download to work.
 
 ## Deploy
 

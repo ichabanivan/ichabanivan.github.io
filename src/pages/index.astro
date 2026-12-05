@@ -12,10 +12,12 @@ import { Contact } from '../components/Contact';
 import { Footer } from '../components/Footer';
 import { Lightbox } from '../components/Lightbox';
 import { ConsentBanner } from '../components/ConsentBanner';
+import { PrintCv } from '../components/PrintCv';
 import { getDocumentImages, logos } from '../lib/documents';
 import { getPortrait } from '../lib/portrait';
 import { profile, currentEmployer, currentPosition } from '../data/cv';
 import { skipLink } from '../styles/a11y.css';
+import { screenOnly } from '../components/PrintCv/PrintCv.css';
 import { Button } from '../ui';
 
 const cvHref = profile.cvPdf;
@@ -43,7 +45,7 @@ const description = `${profile.name} is a ${currentPosition.title} at ${currentE
     </Button>
   </div>
   <Header cvHref={cvHref} />
-  <main id="main" tabindex="-1">
+  <main id="main" tabindex="-1" class={screenOnly}>
     <Hero photo={photo} />
     <About />
     <Marquee />
@@ -53,6 +55,7 @@ const description = `${profile.name} is a ${currentPosition.title} at ${currentE
     <AdditionalInformation />
     <Contact cvHref={cvHref} />
   </main>
+  <PrintCv />
   <Footer year={new Date().getFullYear()} />
   <Lightbox />
   <ConsentBanner />
