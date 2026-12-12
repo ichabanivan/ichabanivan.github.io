@@ -18,6 +18,8 @@ type Story = StoryObj<typeof meta>;
 
 export const Text: Story = {};
 
+export const Ordered: Story = { args: { ordered: true } };
+
 export const RichContent: Story = {
   args: {
     items: [
