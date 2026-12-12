@@ -10,6 +10,7 @@ globalStyle('html', {
   WebkitTextSizeAdjust: '100%',
   scrollBehavior: 'smooth',
   scrollPaddingTop: `calc(${vars.space.headerH} + 16px)`,
+  scrollbarColor: `${vars.color.accent} color-mix(in srgb, ${vars.color.muted} 20%, ${vars.color.bg})`,
   '@media': { [reducedMotion]: { scrollBehavior: 'auto' } },
 });
 
