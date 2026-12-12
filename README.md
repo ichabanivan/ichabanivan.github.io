@@ -69,7 +69,7 @@ A push to `master` runs the same steps and then publishes the site to GitHub Pag
 (**Settings → Pages → Source** must be **GitHub Actions**).
 
 `.github/workflows/links.yml` builds the site and runs `npm run links` on the first day of every month; a broken CV or certificate link fails the run.
-`.github/dependabot.yml` opens one grouped pull request a week for npm packages and one for GitHub Actions.
+`.github/dependabot.yml` opens one grouped pull request every Saturday for npm packages and one for GitHub Actions. `.github/workflows/dependabot-merge.yml` squash-merges a Dependabot pull request as soon as its build passes, then starts the deploy.
 
 `src/pages/404.astro` becomes `404.html`, which GitHub Pages serves for unknown addresses.
 `src/pages/llms.txt.ts` generates `llms.txt`, a Markdown summary of the CV for language models, from `src/data/cv.ts`.
