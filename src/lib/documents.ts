@@ -4,6 +4,10 @@ import type { DocumentKey, LogoKey } from '../data/cv';
 import efset2026 from '../assets/cert-english-ef-set-b2-2026.png';
 import efset2024 from '../assets/cert-english-ef-set-b2-2024.png';
 import claude101 from '../assets/cert-claude-101-claude-academy-2026.png';
+import claudePlatform101 from '../assets/cert-claude-platform-101-claude-academy-2026.png';
+import claudeCode101 from '../assets/cert-claude-code-101-claude-academy-2026.png';
+import claudeCowork from '../assets/cert-introduction-to-claude-cowork-claude-academy-2026.png';
+import claudeTag from '../assets/cert-introduction-to-claude-tag-claude-academy-2026.png';
 import reactOneRoadmap from '../assets/cert-react-oneroadmap-2026.jpg';
 import javascriptOneRoadmap from '../assets/cert-javascript-oneroadmap-2026.jpg';
 import htmlCss from '../assets/cert-html-css-testprovider-2017.jpg';
@@ -23,6 +27,10 @@ const SOURCES: Record<DocumentKey, ImageMetadata> = {
   efset2026,
   efset2024,
   claude101,
+  claudePlatform101,
+  claudeCode101,
+  claudeCowork,
+  claudeTag,
   reactOneRoadmap,
   javascriptOneRoadmap,
   htmlCss,
