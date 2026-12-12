@@ -1,4 +1,5 @@
 import { profile } from '../../data/cv';
+import { pdfViewerUrl } from '../../lib/pdf-viewer';
 import { Box, Button } from '../../ui';
 import { hitArea } from '../../styles/a11y.css';
 import { vars } from '../../styles/theme.css';
@@ -89,14 +90,22 @@ export function Header({ cvHref, homeHref = '' }: HeaderProps) {
           <Button
             variant="primary"
             size="small"
-            href={cvHref}
-            download
-            icon="↓"
+            href={pdfViewerUrl(cvHref)}
+            target="_blank"
+            rel="noopener"
+            icon="↗"
             data-track="cv_download"
           >
-            Download CV
+            View CV
           </Button>
-          <Button size="small" href={profile.cvFullPdf} download icon="↓" data-track="cv_download">
+          <Button
+            size="small"
+            href={pdfViewerUrl(profile.cvFullPdf)}
+            target="_blank"
+            rel="noopener"
+            icon="↗"
+            data-track="cv_download"
+          >
             Full CV
           </Button>
         </Box>

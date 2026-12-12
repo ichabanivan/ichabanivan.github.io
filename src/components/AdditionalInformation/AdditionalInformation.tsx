@@ -7,7 +7,7 @@ import { InfoCard } from './InfoCard';
 
 export function AdditionalInformation() {
   return (
-    <Section id="additional" navTarget="education" index="05" title="Additional Information">
+    <Section id="additional" navTarget="certifications" index="06" title="Additional Information">
       <Box
         display={{ default: 'grid', print: 'block' }}
         gridTemplateColumns={{ default: 'minmax(0, 1fr)', md: 'repeat(2, minmax(0, 1fr))' }}

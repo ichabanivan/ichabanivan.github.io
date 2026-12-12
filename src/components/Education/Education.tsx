@@ -2,7 +2,6 @@ import { education } from '../../data/cv';
 import type { DocumentImages } from '../../lib/documents';
 import { Box } from '../../ui';
 import { Section } from '../Section';
-import { Certifications } from './Certifications';
 import { SchoolEntry } from './SchoolEntry';
 
 interface EducationProps {
@@ -22,7 +21,6 @@ export function Education({ documents }: EducationProps) {
           />
         ))}
       </Box>
-      <Certifications documents={documents} />
     </Section>
   );
 }

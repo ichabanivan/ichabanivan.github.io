@@ -7,6 +7,7 @@ import { Marquee } from '../components/Marquee';
 import { Experience } from '../components/Experience';
 import { Skills } from '../components/Skills';
 import { Education } from '../components/Education';
+import { Certifications } from '../components/Certifications';
 import { AdditionalInformation } from '../components/AdditionalInformation';
 import { Contact } from '../components/Contact';
 import { Footer } from '../components/Footer';
@@ -52,6 +53,7 @@ const description = `${profile.name} is a ${currentPosition.title} at ${currentE
     <Experience logos={logos} />
     <Skills />
     <Education documents={documents} />
+    <Certifications documents={documents} />
     <AdditionalInformation />
     <Contact cvHref={cvHref} />
   </main>
