@@ -2,6 +2,7 @@ import type { Certification } from '../../data/cv';
 import type { DocumentImage } from '../../lib/documents';
 import { Box, Card, PrintOnly, Text, VerifyLink, type StyleProps } from '../../ui';
 import { vars } from '../../styles/theme.css';
+import { NEW_TAB_HINT_ID } from '../../styles/hints';
 import { DocumentThumb } from '../DocumentThumb';
 
 const TITLE_STYLE = {
@@ -61,6 +62,31 @@ export function CertificateCard({ certificate, image }: CertificateCardProps) {
             </>
           )}
         </Text>
+        {certificate.pdf && (
+          <Box
+            as="a"
+            href={certificate.pdf}
+            target="_blank"
+            rel="noopener"
+            aria-describedby={NEW_TAB_HINT_ID}
+            data-track="certificate_open"
+            data-track-document={`${certificate.title} (PDF)`}
+            aria-label={`Open PDF: ${certificate.title}`}
+            display={{ default: 'inline-flex', print: 'none' }}
+            alignItems="center"
+            gap="2"
+            minHeight={44}
+            fontSize={14}
+            fontWeight={500}
+            color={{ default: vars.color.muted, hover: vars.color.textStrong }}
+            transition={`color ${vars.duration.base} ${vars.ease}`}
+          >
+            Open PDF
+            <Box as="span" aria-hidden color={vars.color.accentText}>
+              ↗
+            </Box>
+          </Box>
+        )}
         {certificate.url && (
           <VerifyLink
             href={certificate.url}

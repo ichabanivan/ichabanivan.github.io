@@ -61,3 +61,15 @@ test('shows all content when the page script fails to load', async ({ page }) =>
   await page.goto('/');
   await expectAllShownWithoutScrolling(page);
 });
+
+test('serves every certificate PDF it links to', async ({ page }) => {
+  await page.goto('/');
+  const hrefs = await page
+    .locator('a[href^="/certificates/"]')
+    .evaluateAll((links) => links.map((link) => (link as HTMLAnchorElement).href));
+  expect(hrefs.length).toBeGreaterThan(0);
+  for (const href of hrefs) {
+    const response = await page.request.get(href);
+    expect(response.headers()['content-type']).toContain('application/pdf');
+  }
+});

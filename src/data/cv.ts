@@ -3,6 +3,10 @@ export type LogoKey = 'fiverr' | 'auto1' | 'intelliceed' | 'brightgrove' | 'alev
 export type DocumentKey =
   | 'efset2026'
   | 'efset2024'
+  | 'claudePlatform101'
+  | 'claudeCode101'
+  | 'claudeCowork'
+  | 'claudeTag'
   | 'claude101'
   | 'reactOneRoadmap'
   | 'javascriptOneRoadmap'
@@ -791,16 +795,50 @@ export interface Certification {
   year?: number;
   url?: string;
   image?: DocumentKey;
+  pdf?: string;
   inCv?: true;
 }
 
 export const certifications: Certification[] = [
+  {
+    title: 'Claude Platform 101',
+    issuer: 'Claude Academy',
+    year: 2026,
+    url: 'https://academy.claude.com/verify/bb20b2dcd8bb9ffae6f5bd9fd4c2d83e',
+    image: 'claudePlatform101',
+    pdf: '/certificates/claude-platform-101.pdf',
+  },
+  {
+    title: 'Claude Code 101',
+    issuer: 'Claude Academy',
+    year: 2026,
+    url: 'https://academy.claude.com/verify/2d116404c677449f35e76307b26afbb1',
+    image: 'claudeCode101',
+    pdf: '/certificates/claude-code-101.pdf',
+  },
+  {
+    title: 'Introduction to Claude Cowork',
+    issuer: 'Claude Academy',
+    year: 2026,
+    url: 'https://academy.claude.com/verify/7f4b3ddd1c4abf97f537223fb0fa1288',
+    image: 'claudeCowork',
+    pdf: '/certificates/introduction-to-claude-cowork.pdf',
+  },
+  {
+    title: 'Introduction to Claude Tag',
+    issuer: 'Claude Academy',
+    year: 2026,
+    url: 'https://academy.claude.com/verify/30958885cc89213a5aac6ebb48f01734',
+    image: 'claudeTag',
+    pdf: '/certificates/introduction-to-claude-tag.pdf',
+  },
   {
     title: 'Claude 101',
     issuer: 'Claude Academy',
     year: 2026,
     url: 'https://academy.claude.com/verify/d7c34d58cc963fa6e3db397e3f2d66e0',
     image: 'claude101',
+    pdf: '/certificates/claude-101.pdf',
   },
   {
     title: 'EF SET English Certificate 57/100 (B2 Upper Intermediate)',

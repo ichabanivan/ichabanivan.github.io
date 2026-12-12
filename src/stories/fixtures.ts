@@ -2,6 +2,10 @@ import portraitUrl from '../assets/portrait.jpg?url';
 import efset2026Url from '../assets/cert-english-ef-set-b2-2026.png?url';
 import efset2024Url from '../assets/cert-english-ef-set-b2-2024.png?url';
 import claude101Url from '../assets/cert-claude-101-claude-academy-2026.png?url';
+import claudePlatform101Url from '../assets/cert-claude-platform-101-claude-academy-2026.png?url';
+import claudeCode101Url from '../assets/cert-claude-code-101-claude-academy-2026.png?url';
+import claudeCoworkUrl from '../assets/cert-introduction-to-claude-cowork-claude-academy-2026.png?url';
+import claudeTagUrl from '../assets/cert-introduction-to-claude-tag-claude-academy-2026.png?url';
 import reactOneRoadmapUrl from '../assets/cert-react-oneroadmap-2026.jpg?url';
 import javascriptOneRoadmapUrl from '../assets/cert-javascript-oneroadmap-2026.jpg?url';
 import htmlCssUrl from '../assets/cert-html-css-testprovider-2017.jpg?url';
@@ -31,6 +35,10 @@ export const documents: DocumentImages = {
   efset2026: documentImage(efset2026Url, 1537, 2182),
   efset2024: documentImage(efset2024Url, 1533, 2171),
   claude101: documentImage(claude101Url, 1800, 1318),
+  claudePlatform101: documentImage(claudePlatform101Url, 1800, 1318),
+  claudeCode101: documentImage(claudeCode101Url, 1800, 1318),
+  claudeCowork: documentImage(claudeCoworkUrl, 1800, 1318),
+  claudeTag: documentImage(claudeTagUrl, 1800, 1318),
   reactOneRoadmap: documentImage(reactOneRoadmapUrl, 2708, 1927),
   javascriptOneRoadmap: documentImage(javascriptOneRoadmapUrl, 2712, 1927),
   htmlCss: documentImage(htmlCssUrl, 1200, 824),
