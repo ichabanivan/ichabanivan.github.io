@@ -84,6 +84,7 @@ export function PositionBlock({ position, logos, isGrouped, isFirst }: PositionB
         <>
           <ListHeading>Projects</ListHeading>
           <BulletList
+            ordered
             items={position.projects.map((project) => ({
               key: project.name,
               content: (
