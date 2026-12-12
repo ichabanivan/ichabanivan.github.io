@@ -46,3 +46,23 @@ test('reaches a home page section from the not found page', async ({ page, isMob
   await expect(page).toHaveURL('/#skills');
   await expect(page.locator('#skills-title')).toBeInViewport();
 });
+
+test('highlights Certifications in the header, then Education when scrolled back', async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(isMobile, 'the header links sit behind the menu on mobile');
+  await page.goto('/');
+  const certifications = page.locator('header nav a[href="#certifications"]');
+  const education = page.locator('header nav a[href="#education"]');
+
+  await certifications.click();
+  await expect(page.locator('#certifications-title')).toBeInViewport();
+  await expect(certifications).toHaveAttribute('aria-current', 'location');
+
+  await page.locator('#education-title').evaluate((node) => {
+    node.scrollIntoView({ block: 'center', behavior: 'instant' });
+  });
+  await expect(education).toHaveAttribute('aria-current', 'location');
+  await expect(certifications).not.toHaveAttribute('aria-current', 'location');
+});

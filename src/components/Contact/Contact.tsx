@@ -1,5 +1,6 @@
 import { Section } from '../Section';
 import { profile } from '../../data/cv';
+import { pdfViewerUrl } from '../../lib/pdf-viewer';
 import { Box, Button, Text } from '../../ui';
 import { vars } from '../../styles/theme.css';
 
@@ -14,7 +15,7 @@ export function Contact({ cvHref }: ContactProps) {
   return (
     <Section
       id="contact"
-      index="06"
+      index="07"
       title="Contact"
       borderTop={{ default: `1px solid ${vars.color.line}`, print: 0 }}
       display={{ print: 'none' }}
@@ -78,10 +79,23 @@ export function Contact({ cvHref }: ContactProps) {
         >
           Telegram
         </Button>{' '}
-        <Button variant="primary" href={cvHref} download icon="↓" data-track="cv_download">
-          Download CV
+        <Button
+          variant="primary"
+          href={pdfViewerUrl(cvHref)}
+          target="_blank"
+          rel="noopener"
+          icon="↗"
+          data-track="cv_download"
+        >
+          View CV
         </Button>{' '}
-        <Button href={profile.cvFullPdf} download icon="↓" data-track="cv_download">
+        <Button
+          href={pdfViewerUrl(profile.cvFullPdf)}
+          target="_blank"
+          rel="noopener"
+          icon="↗"
+          data-track="cv_download"
+        >
           Full CV
         </Button>
       </Box>
