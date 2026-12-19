@@ -60,7 +60,7 @@ Experience/
 ## Content
 
 All text lives in `src/data/cv.ts`.
-The site shows the full CV. The View CV buttons open the PDF export of the short, two-page CV Google Doc (`profile.cvPdf`) in Google's PDF viewer in a new tab, and the Full CV buttons the full one (`profile.cvFullPdf`), so edits to the docs show up automatically. Both docs must be shared as "Anyone with the link" for the viewer to work.
+The site shows the full CV. The Download CV buttons download the PDF export of the short, two-page CV Google Doc (`profile.cvPdf`), and the Download full CV buttons the full one (`profile.cvFullPdf`), so edits to the docs show up automatically. Both docs must be shared as "Anyone with the link" for the download to work.
 
 ## Deploy
 
