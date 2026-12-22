@@ -1,7 +1,7 @@
 import { getImage } from 'astro:assets';
 import portrait from '../assets/portrait.jpg';
 
-const WIDTHS = [480, 640, 800, 960, 1200, 1664];
+const WIDTHS = [480, 640, 800, 960, 1200, 1664, 2048, 2560, 3200];
 const FORMATS = [{ format: 'webp', type: 'image/webp', quality: 78 }] as const;
 
 export interface PortraitSource {
