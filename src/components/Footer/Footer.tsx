@@ -5,9 +5,12 @@ import { vars } from '../../styles/theme.css';
 
 interface FooterProps {
   year: number;
+  updated?: string;
 }
 
-export function Footer({ year }: FooterProps) {
+const dayMonthYear = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZone: 'UTC' });
+
+export function Footer({ year, updated }: FooterProps) {
   return (
     <Box
       as="footer"
@@ -24,6 +27,12 @@ export function Footer({ year }: FooterProps) {
         © {year} {profile.name}
       </p>
       <p>{profile.location}</p>
+      {updated && (
+        <p>
+          Last updated{' '}
+          <time dateTime={updated}>{dayMonthYear.format(new Date(updated.slice(0, 10)))}</time>
+        </p>
+      )}
       <Box
         as="button"
         type="button"

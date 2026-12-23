@@ -1,8 +1,9 @@
 import { readFile } from 'node:fs/promises';
+import { SITE } from '../site.mjs';
 
 const DEFAULT_PAGE = new URL('../dist/index.html', import.meta.url);
 const page = process.argv[2] ?? DEFAULT_PAGE;
-const SITE_ORIGIN = 'https://ichabanivan.github.io';
+const SITE_ORIGIN = new URL(SITE).origin;
 const BLOCKS_AUTOMATED_REQUESTS = ['www.linkedin.com'];
 const REQUEST_TIMEOUT_MS = 30_000;
 const ATTEMPTS = 3;

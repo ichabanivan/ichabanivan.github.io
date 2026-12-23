@@ -3,6 +3,8 @@ import sitemap from '@astrojs/sitemap';
 
 import react from '@astrojs/react';
 import { vanillaExtractPlugin } from '@vanilla-extract/vite-plugin';
+import { SITE } from './site.mjs';
+import { contentModifiedDate } from './src/lib/content-date.ts';
 
 const withoutClientRenderer = (integration) => ({
   ...integration,
@@ -17,10 +19,13 @@ const withoutClientRenderer = (integration) => ({
 });
 
 export default defineConfig({
-  site: 'https://ichabanivan.github.io',
+  site: SITE,
   trailingSlash: 'always',
   compressHTML: false,
   build: { inlineStylesheets: 'always' },
-  integrations: [sitemap(), withoutClientRenderer(react())],
+  integrations: [
+    sitemap({ serialize: (item) => ({ ...item, lastmod: contentModifiedDate() }) }),
+    withoutClientRenderer(react()),
+  ],
   vite: { plugins: [vanillaExtractPlugin()] },
 });

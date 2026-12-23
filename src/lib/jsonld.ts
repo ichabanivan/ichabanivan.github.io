@@ -2,12 +2,12 @@ import { profile, currentEmployer, skills, languages, education, certifications 
 
 interface JsonLdInput {
   canonical: string;
-  image: string;
-  description: string;
+  images: string[];
+  dateCreated: string;
   dateModified: string;
 }
 
-export function buildJsonLd({ canonical, image, description, dateModified }: JsonLdInput) {
+export function buildJsonLd({ canonical, images, dateCreated, dateModified }: JsonLdInput) {
   const websiteId = `${canonical}#website`;
   const personId = `${canonical}#person`;
 
@@ -23,7 +23,10 @@ export function buildJsonLd({ canonical, image, description, dateModified }: Jso
     '@type': 'ProfilePage',
     '@id': canonical,
     url: canonical,
+    name: `${profile.name}, ${profile.title}`,
+    inLanguage: 'en',
     isPartOf: { '@id': websiteId },
+    dateCreated,
     dateModified,
     mainEntity: { '@id': personId },
   };
@@ -34,12 +37,14 @@ export function buildJsonLd({ canonical, image, description, dateModified }: Jso
     '@type': 'Person',
     '@id': personId,
     name: profile.name,
+    alternateName: new URL(profile.github).pathname.slice(1),
     givenName: profile.firstName,
     familyName: profile.lastName,
     jobTitle: profile.title,
-    description,
+    description: profile.summary[0],
     url: canonical,
-    image,
+    mainEntityOfPage: { '@id': canonical },
+    image: images,
     email: profile.email,
     address: {
       '@type': 'PostalAddress',

@@ -16,6 +16,7 @@ import { ConsentBanner } from '../components/ConsentBanner';
 import { PrintCv } from '../components/PrintCv';
 import { getDocumentImages, logos } from '../lib/documents';
 import { getPortrait } from '../lib/portrait';
+import { contentModifiedDate } from '../lib/content-date';
 import { profile, currentEmployer, currentPosition } from '../data/cv';
 import { skipLink } from '../styles/a11y.css';
 import { screenOnly } from '../components/PrintCv/PrintCv.css';
@@ -58,7 +59,7 @@ const description = `${profile.name} is a ${currentPosition.title} at ${currentE
     <Contact cvHref={cvHref} />
   </main>
   <PrintCv />
-  <Footer year={new Date().getFullYear()} />
+  <Footer year={new Date().getFullYear()} updated={contentModifiedDate()} />
   <Lightbox />
   <ConsentBanner />
 </Base>

@@ -26,6 +26,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run format:check
+      - run: npm run readme:check
       - run: npm run lint
       - run: npm run check
       - run: npm run build
@@ -36,6 +37,7 @@ jobs:
         if: github.event_name != 'pull_request'
         with:
           path: dist
+          include-hidden-files: true
 
   deploy:
     if: github.event_name != 'pull_request'

@@ -1,12 +1,13 @@
 import type { APIRoute } from 'astro';
+import { contentModifiedDate } from '../lib/content-date';
+import { siteUrl } from '../lib/site-url';
 
 export const GET: APIRoute = ({ site }) => {
-  if (!site) throw new Error('sitemap.xml needs the `site` option in astro.config.mjs');
-  const siteUrl = new URL(import.meta.env.BASE_URL, site).href;
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>${siteUrl}</loc>
+    <loc>${siteUrl(site)}</loc>
+    <lastmod>${contentModifiedDate()}</lastmod>
   </url>
 </urlset>
 `;

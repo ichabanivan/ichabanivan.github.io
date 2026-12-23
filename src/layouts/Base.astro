@@ -4,7 +4,9 @@ import '../styles/global.css';
 import { NEW_TAB_HINT_ID } from '../styles/hints';
 import { profile } from '../data/cv';
 import { buildJsonLd } from '../lib/jsonld';
-import { contentModifiedDate } from '../lib/content-date';
+import { contentModifiedDate, siteCreatedDate } from '../lib/content-date';
+import { FULL_CV_MARKDOWN_PATH } from '../lib/full-cv';
+import { getSquarePortraitUrl } from '../lib/portrait';
 import { PORTRAIT_PENDING_CLASS } from '../lib/hero-strips';
 import bebasUrl from '../assets/fonts/bebas-neue-bold.woff2?url';
 
@@ -23,12 +25,14 @@ const GOOGLE_TAG_ID = 'GTM-KJCMZ6M5';
 const googleTagUrl = `https://www.googletagmanager.com/gtm.js?id=${GOOGLE_TAG_ID}`;
 const analyticsEnabled = import.meta.env.PROD;
 
-const jsonLd = buildJsonLd({
-  canonical,
-  image: ogImage,
-  description,
-  dateModified: contentModifiedDate(),
-});
+const jsonLd =
+  indexable &&
+  buildJsonLd({
+    canonical,
+    images: [new URL(await getSquarePortraitUrl(), Astro.site).href, ogImage],
+    dateCreated: siteCreatedDate(),
+    dateModified: contentModifiedDate(),
+  });
 ---
 
 <!doctype html>
@@ -138,7 +142,10 @@ const jsonLd = buildJsonLd({
     <meta name="description" content={description} />
     <meta name="author" content={profile.name} />
     {indexable ? (
-      <link rel="canonical" href={canonical} />
+      <Fragment>
+        <link rel="canonical" href={canonical} />
+        <link rel="alternate" type="text/markdown" href={`${base}${FULL_CV_MARKDOWN_PATH}`} />
+      </Fragment>
     ) : (
       <meta name="robots" content="noindex" />
     )}
@@ -151,6 +158,11 @@ const jsonLd = buildJsonLd({
     <link rel="apple-touch-icon" href={`${base}apple-touch-icon.png`} />
     <link rel="manifest" href={`${base}site.webmanifest`} />
     <link rel="sitemap" href={`${base}sitemap-index.xml`} />
+    <link
+      rel="ai-catalog"
+      href={`${base}.well-known/ai-catalog.json`}
+      type="application/ai-catalog+json"
+    />
 
     <meta property="og:type" content="profile" />
     <meta property="og:site_name" content={profile.name} />
@@ -177,7 +189,7 @@ const jsonLd = buildJsonLd({
       }
     </style>
 
-    {indexable && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
     <script is:inline define:vars={{ PORTRAIT_PENDING_CLASS }}>
       (function () {
         var root = document.documentElement;
@@ -226,8 +238,10 @@ const jsonLd = buildJsonLd({
     <script>
       import { afterPaint } from '../lib/after-paint';
       import { startPage } from '../scripts/main';
+      import { initWebMcp } from '../scripts/webmcp';
 
       afterPaint(startPage);
+      initWebMcp();
     </script>
   </body>
 </html>
