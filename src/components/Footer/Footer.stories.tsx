@@ -6,7 +6,7 @@ const meta = {
   title: 'Components/Footer',
   component: Footer,
   parameters: pageParameters,
-  args: { year: 2026 },
+  args: { year: 2026, updated: '2026-12-01T00:00:00.000Z' },
 } satisfies Meta<typeof Footer>;
 
 export default meta;

@@ -1,11 +1,12 @@
 import { createGlobalTheme, globalFontFace, globalStyle, style } from '@vanilla-extract/css';
+import { BG } from './background';
 import { media } from './media';
 
 const bebas = 'Bebas Neue';
 const inter = 'Inter Variable';
 const interFallback = 'Inter Fallback';
 
-export const BG = '#0b0b0c';
+export { BG };
 
 globalFontFace(bebas, {
   src: "url('../assets/fonts/bebas-neue-bold.woff2') format('woff2')",

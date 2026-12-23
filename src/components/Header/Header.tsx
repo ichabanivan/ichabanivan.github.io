@@ -86,10 +86,23 @@ export function Header({ cvHref, homeHref = '' }: HeaderProps) {
               </li>
             ))}
           </Box>
-          <Button variant="primary" size="small" href={cvHref} icon="↓" data-track="cv_download">
+          <Button
+            variant="primary"
+            size="small"
+            href={cvHref}
+            icon="↓"
+            data-track="cv_download"
+            data-cv="short"
+          >
             Download CV
           </Button>
-          <Button size="small" href={profile.cvFullPdf} icon="↓" data-track="cv_download">
+          <Button
+            size="small"
+            href={profile.cvFullPdf}
+            icon="↓"
+            data-track="cv_download"
+            data-cv="full"
+          >
             Download full CV
           </Button>
         </Box>

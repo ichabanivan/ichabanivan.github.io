@@ -12,7 +12,7 @@ import { RichText } from '../Experience/RichText';
 import * as styles from './PrintCv.css';
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-const SITE_URL = 'https://ichabanivan.github.io';
+const SITE_URL = import.meta.env.SITE;
 
 const shortDate = ({ iso, label }: DateLabel) => {
   if (!iso) return label;
@@ -96,7 +96,7 @@ function PositionEntry({ position, company }: PositionEntryProps) {
 
 export function PrintCv() {
   return (
-    <div className={styles.root} data-print-cv>
+    <div className={styles.root} data-print-cv data-nosnippet>
       <header className={styles.centered}>
         <p className={styles.name}>{profile.name}</p>
         <p className={styles.title}>{profile.title}</p>
