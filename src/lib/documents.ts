@@ -6,6 +6,7 @@ import efset2024 from '../assets/cert-english-ef-set-b2-2024.png';
 import claude101 from '../assets/cert-claude-101-claude-academy-2026.png';
 import claudePlatform101 from '../assets/cert-claude-platform-101-claude-academy-2026.png';
 import claudeCode101 from '../assets/cert-claude-code-101-claude-academy-2026.png';
+import claudeCodeInAction from '../assets/cert-claude-code-in-action-claude-academy-2026.svg';
 import claudeCowork from '../assets/cert-introduction-to-claude-cowork-claude-academy-2026.png';
 import claudeTag from '../assets/cert-introduction-to-claude-tag-claude-academy-2026.png';
 import reactOneRoadmap from '../assets/cert-react-oneroadmap-2026.jpg';
@@ -29,6 +30,7 @@ const SOURCES: Record<DocumentKey, ImageMetadata> = {
   claude101,
   claudePlatform101,
   claudeCode101,
+  claudeCodeInAction,
   claudeCowork,
   claudeTag,
   reactOneRoadmap,
@@ -58,14 +60,20 @@ export async function getDocumentImages(): Promise<DocumentImages> {
     (Object.keys(SOURCES) as DocumentKey[]).map(async (key) => {
       const source = SOURCES[key];
       const fullWidth = Math.min(FULL_WIDTH, source.width);
+      const isSvg = source.format === 'svg';
       const [thumb, full] = await Promise.all([
         getImage({
           src: source,
           width: Math.min(THUMB_WIDTH, source.width),
-          format: 'webp',
+          format: isSvg ? 'svg' : 'webp',
           quality: 72,
         }),
-        getImage({ src: source, width: fullWidth, format: 'webp', quality: 82 }),
+        getImage({
+          src: source,
+          width: fullWidth,
+          format: isSvg ? 'svg' : 'webp',
+          quality: 82,
+        }),
       ]);
       const image: DocumentImage = {
         thumb: thumb.src,

@@ -5,6 +5,7 @@ export type DocumentKey =
   | 'efset2024'
   | 'claudePlatform101'
   | 'claudeCode101'
+  | 'claudeCodeInAction'
   | 'claudeCowork'
   | 'claudeTag'
   | 'claude101'
@@ -805,6 +806,8 @@ export const certifications: Certification[] = [
     issuer: 'Claude Academy',
     year: 2026,
     url: 'https://academy.claude.com/verify/e8c512aa22a485cd23f5f64f8a918f06',
+    image: 'claudeCodeInAction',
+    pdf: '/certificates/claude-code-in-action.pdf',
   },
   {
     title: 'Claude Platform 101',
