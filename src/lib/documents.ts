@@ -60,14 +60,20 @@ export async function getDocumentImages(): Promise<DocumentImages> {
     (Object.keys(SOURCES) as DocumentKey[]).map(async (key) => {
       const source = SOURCES[key];
       const fullWidth = Math.min(FULL_WIDTH, source.width);
+      const isSvg = source.format === 'svg';
       const [thumb, full] = await Promise.all([
         getImage({
           src: source,
           width: Math.min(THUMB_WIDTH, source.width),
-          format: 'webp',
+          format: isSvg ? 'svg' : 'webp',
           quality: 72,
         }),
-        getImage({ src: source, width: fullWidth, format: 'webp', quality: 82 }),
+        getImage({
+          src: source,
+          width: fullWidth,
+          format: isSvg ? 'svg' : 'webp',
+          quality: 82,
+        }),
       ]);
       const image: DocumentImage = {
         thumb: thumb.src,
