@@ -801,6 +801,12 @@ export interface Certification {
 
 export const certifications: Certification[] = [
   {
+    title: 'Claude Code in Action',
+    issuer: 'Claude Academy',
+    year: 2026,
+    url: 'https://academy.claude.com/verify/e8c512aa22a485cd23f5f64f8a918f06',
+  },
+  {
     title: 'Claude Platform 101',
     issuer: 'Claude Academy',
     year: 2026,
