@@ -8,7 +8,13 @@ export type DocumentThumbProps = StyleProps & {
   verify?: string;
 };
 
-export function DocumentThumb({ image, caption, verify, ...style }: DocumentThumbProps) {
+export function DocumentThumb({
+  image,
+  caption,
+  verify,
+  aspectRatio = '22 / 15',
+  ...style
+}: DocumentThumbProps) {
   return (
     <Box
       as="a"
@@ -26,11 +32,9 @@ export function DocumentThumb({ image, caption, verify, ...style }: DocumentThum
       aria-label={`View document: ${caption}`}
       position="relative"
       display={{ default: 'block', print: 'none' }}
-      aspectRatio="16 / 10"
       border="1px solid"
       borderColor={{ default: vars.color.line, hover: vars.color.accentLine }}
       borderRadius={10}
-      background={vars.color.paper}
       overflow="hidden"
       cursor="zoom-in"
       transform={{ hover: 'translateY(-3px)' }}
@@ -43,11 +47,12 @@ export function DocumentThumb({ image, caption, verify, ...style }: DocumentThum
         alt=""
         loading="lazy"
         decoding="async"
+        display="block"
         width="100%"
-        height="100%"
-        padding="2"
-        objectFit="contain"
-        objectPosition="center"
+        height="auto"
+        aspectRatio={aspectRatio}
+        objectFit="cover"
+        objectPosition="top"
         opacity={{ groupHover: 0.8 }}
         transition={`opacity ${vars.duration.base} ${vars.ease}`}
       />

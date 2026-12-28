@@ -61,7 +61,6 @@ export const vars = createGlobalTheme(':root', {
     muted: '#a1a1aa',
     textStrong: '#fff',
     onAccent: '#fff',
-    paper: '#fff',
     accent: '#cd0d2e',
     accentLine: 'rgba(205, 13, 46, 0.6)',
     accentText: '#ff4d67',
