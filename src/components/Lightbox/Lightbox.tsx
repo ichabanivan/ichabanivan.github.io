@@ -46,7 +46,6 @@ export function Lightbox() {
           height="auto"
           maxHeight="calc(100dvh - 190px)"
           borderRadius={8}
-          background={vars.color.paper}
         />
         <Box
           as="figcaption"

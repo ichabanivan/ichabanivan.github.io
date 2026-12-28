@@ -65,6 +65,7 @@ export function SchoolEntry({ school, diploma, isLast }: SchoolEntryProps) {
       <DocumentThumb
         image={diploma}
         caption={`${school.degree}. ${school.school}`}
+        aspectRatio={`${diploma.width} / ${diploma.height}`}
         maxWidth={{ default: 320, lg: 'none' }}
       />
     </Box>
