@@ -56,7 +56,7 @@ export const profile = {
   lastName: 'Chaban',
   title: 'Senior Software Engineer',
   location: 'Poznań, Poland',
-  email: 'ichabanivan@gmail.com',
+  email: 'ichaban.ivan+website@gmail.com',
   phone: null as string | null,
   linkedin: 'https://www.linkedin.com/in/ivanchaban/',
   github: 'https://github.com/ichabanivan',
