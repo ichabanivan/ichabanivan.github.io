@@ -62,6 +62,17 @@ export async function getDocumentImages(): Promise<DocumentImages> {
     (Object.keys(SOURCES) as DocumentKey[]).map(async (key) => {
       const source = SOURCES[key];
       const fullWidth = Math.min(FULL_WIDTH, source.width);
+      if (source.format === 'svg') {
+        // SVG-wrapped certificate images pass through unchanged:
+        // getImage cannot rasterize them to WebP.
+        const image: DocumentImage = {
+          thumb: source.src,
+          full: source.src,
+          width: fullWidth,
+          height: Math.round((fullWidth / source.width) * source.height),
+        };
+        return [key, image] as const;
+      }
       const [thumb, full] = await Promise.all([
         getImage({
           src: source,
