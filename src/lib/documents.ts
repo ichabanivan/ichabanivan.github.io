@@ -7,7 +7,7 @@ import claude101 from '../assets/cert-claude-101-claude-academy-2026.png';
 import claudePlatform101 from '../assets/cert-claude-platform-101-claude-academy-2026.png';
 import claudeCode101 from '../assets/cert-claude-code-101-claude-academy-2026.png';
 import claudeCodeInAction from '../assets/cert-claude-code-in-action-claude-academy-2026.png';
-import buildAnMcpServer from '../assets/cert-build-an-mcp-server-claude-academy-2026.svg';
+import buildAnMcpServer from '../assets/cert-build-an-mcp-server-claude-academy-2026.png';
 import claudeCowork from '../assets/cert-introduction-to-claude-cowork-claude-academy-2026.png';
 import claudeTag from '../assets/cert-introduction-to-claude-tag-claude-academy-2026.png';
 import reactOneRoadmap from '../assets/cert-react-oneroadmap-2026.png';
@@ -62,17 +62,6 @@ export async function getDocumentImages(): Promise<DocumentImages> {
     (Object.keys(SOURCES) as DocumentKey[]).map(async (key) => {
       const source = SOURCES[key];
       const fullWidth = Math.min(FULL_WIDTH, source.width);
-      if (source.format === 'svg') {
-        // SVG-wrapped certificate images pass through unchanged:
-        // getImage cannot rasterize them to WebP.
-        const image: DocumentImage = {
-          thumb: source.src,
-          full: source.src,
-          width: fullWidth,
-          height: Math.round((fullWidth / source.width) * source.height),
-        };
-        return [key, image] as const;
-      }
       const [thumb, full] = await Promise.all([
         getImage({
           src: source,

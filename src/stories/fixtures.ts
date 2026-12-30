@@ -5,7 +5,7 @@ import claude101Url from '../assets/cert-claude-101-claude-academy-2026.png?url'
 import claudePlatform101Url from '../assets/cert-claude-platform-101-claude-academy-2026.png?url';
 import claudeCode101Url from '../assets/cert-claude-code-101-claude-academy-2026.png?url';
 import claudeCodeInActionUrl from '../assets/cert-claude-code-in-action-claude-academy-2026.png?url';
-import buildAnMcpServerUrl from '../assets/cert-build-an-mcp-server-claude-academy-2026.svg?url';
+import buildAnMcpServerUrl from '../assets/cert-build-an-mcp-server-claude-academy-2026.png?url';
 import claudeCoworkUrl from '../assets/cert-introduction-to-claude-cowork-claude-academy-2026.png?url';
 import claudeTagUrl from '../assets/cert-introduction-to-claude-tag-claude-academy-2026.png?url';
 import reactOneRoadmapUrl from '../assets/cert-react-oneroadmap-2026.png?url';
