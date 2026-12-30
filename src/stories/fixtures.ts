@@ -4,6 +4,7 @@ import efset2024Url from '../assets/cert-english-ef-set-b2-2024.png?url';
 import claude101Url from '../assets/cert-claude-101-claude-academy-2026.png?url';
 import claudePlatform101Url from '../assets/cert-claude-platform-101-claude-academy-2026.png?url';
 import claudeCode101Url from '../assets/cert-claude-code-101-claude-academy-2026.png?url';
+import claudeBuildAnMcpServerUrl from '../assets/cert-build-an-mcp-server-claude-academy-2026.png?url';
 import claudeCodeInActionUrl from '../assets/cert-claude-code-in-action-claude-academy-2026.png?url';
 import claudeCoworkUrl from '../assets/cert-introduction-to-claude-cowork-claude-academy-2026.png?url';
 import claudeTagUrl from '../assets/cert-introduction-to-claude-tag-claude-academy-2026.png?url';
@@ -38,6 +39,7 @@ export const documents: DocumentImages = {
   claude101: documentImage(claude101Url, 1800, 1318),
   claudePlatform101: documentImage(claudePlatform101Url, 1800, 1318),
   claudeCode101: documentImage(claudeCode101Url, 1800, 1318),
+  claudeBuildAnMcpServer: documentImage(claudeBuildAnMcpServerUrl, 1800, 1318),
   claudeCodeInAction: documentImage(claudeCodeInActionUrl, 1800, 1318),
   claudeCowork: documentImage(claudeCoworkUrl, 1800, 1318),
   claudeTag: documentImage(claudeTagUrl, 1800, 1318),

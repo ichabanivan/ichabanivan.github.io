@@ -6,6 +6,7 @@ import efset2024 from '../assets/cert-english-ef-set-b2-2024.png';
 import claude101 from '../assets/cert-claude-101-claude-academy-2026.png';
 import claudePlatform101 from '../assets/cert-claude-platform-101-claude-academy-2026.png';
 import claudeCode101 from '../assets/cert-claude-code-101-claude-academy-2026.png';
+import claudeBuildAnMcpServer from '../assets/cert-build-an-mcp-server-claude-academy-2026.png';
 import claudeCodeInAction from '../assets/cert-claude-code-in-action-claude-academy-2026.png';
 import claudeCowork from '../assets/cert-introduction-to-claude-cowork-claude-academy-2026.png';
 import claudeTag from '../assets/cert-introduction-to-claude-tag-claude-academy-2026.png';
@@ -30,6 +31,7 @@ const SOURCES: Record<DocumentKey, ImageMetadata> = {
   claude101,
   claudePlatform101,
   claudeCode101,
+  claudeBuildAnMcpServer,
   claudeCodeInAction,
   claudeCowork,
   claudeTag,
