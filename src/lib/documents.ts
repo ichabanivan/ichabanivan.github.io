@@ -7,6 +7,7 @@ import claude101 from '../assets/cert-claude-101-claude-academy-2026.png';
 import claudePlatform101 from '../assets/cert-claude-platform-101-claude-academy-2026.png';
 import claudeCode101 from '../assets/cert-claude-code-101-claude-academy-2026.png';
 import claudeCodeInAction from '../assets/cert-claude-code-in-action-claude-academy-2026.png';
+import buildAnMcpServer from '../assets/cert-build-an-mcp-server-claude-academy-2026.svg';
 import claudeCowork from '../assets/cert-introduction-to-claude-cowork-claude-academy-2026.png';
 import claudeTag from '../assets/cert-introduction-to-claude-tag-claude-academy-2026.png';
 import reactOneRoadmap from '../assets/cert-react-oneroadmap-2026.png';
@@ -31,6 +32,7 @@ const SOURCES: Record<DocumentKey, ImageMetadata> = {
   claudePlatform101,
   claudeCode101,
   claudeCodeInAction,
+  buildAnMcpServer,
   claudeCowork,
   claudeTag,
   reactOneRoadmap,
