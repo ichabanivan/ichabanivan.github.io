@@ -5,8 +5,8 @@ export type DocumentKey =
   | 'efset2024'
   | 'claudePlatform101'
   | 'claudeCode101'
-  | 'claudeBuildAnMcpServer'
   | 'claudeCodeInAction'
+  | 'buildAnMcpServer'
   | 'claudeCowork'
   | 'claudeTag'
   | 'claude101'
@@ -803,11 +803,11 @@ export interface Certification {
 
 export const certifications: Certification[] = [
   {
-    title: 'Build an MCP Server',
+    title: 'Build an MCP server',
     issuer: 'Claude Academy',
     year: 2026,
     url: 'https://academy.claude.com/verify/b17d153b3d46e04015b32b871d673ef7',
-    image: 'claudeBuildAnMcpServer',
+    image: 'buildAnMcpServer',
     pdf: '/certificates/build-an-mcp-server.pdf',
   },
   {
